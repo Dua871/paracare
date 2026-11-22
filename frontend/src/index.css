@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gray-50 text-gray-900;
+  }
+}
+
+@layer components {
+  /* Boutons */
+  .btn-primary {
+    @apply px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 transition-colors;
+  }
+
+  .btn-danger {
+    @apply px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-colors;
+  }
+
+  /* Cartes */
+  .card {
+    @apply bg-white rounded-lg shadow-sm border border-gray-200 p-6;
+  }
+
+  /* Inputs */
+  .input {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-gray-700 mb-1;
+  }
+
+  /* Alertes */
+  .alert-error {
+    @apply bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-lg;
+  }
+
+  .alert-success {
+    @apply bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded-lg;
+  }
+
+  .alert-info {
+    @apply bg-blue-50 border border-blue-200 text-blue-800 px-4 py-3 rounded-lg;
+  }
+}
+
+/* Personnalisation FullCalendar */
+@layer utilities {
+  .fc {
+    @apply text-gray-900;
+  }
+
+  .fc .fc-button {
+    @apply bg-blue-600 text-white border-blue-600 hover:bg-blue-700 transition-colors;
+  }
+
+  .fc .fc-button-primary:not(:disabled).fc-button-active,
+  .fc .fc-button-primary:not(:disabled):active {
+    @apply bg-blue-700 border-blue-700;
+  }
+
+  .fc .fc-button:disabled {
+    @apply opacity-50 cursor-not-allowed;
+  }
+
+  .fc-event {
+    @apply cursor-pointer;
+  }
+
+  .fc-event:hover {
+    @apply opacity-90;
+  }
+
+  .fc .fc-daygrid-day-number {
+    @apply text-gray-700;
+  }
+
+  .fc .fc-col-header-cell-cushion {
+    @apply text-gray-700 font-semibold;
+  }
+
+  .fc .fc-timegrid-slot-label {
+    @apply text-gray-600 text-sm;
+  }
+
+  .fc-theme-standard td,
+  .fc-theme-standard th {
+    @apply border-gray-200;
+  }
+
+  .fc .fc-scrollgrid {
+    @apply border-gray-200;
+  }
+}

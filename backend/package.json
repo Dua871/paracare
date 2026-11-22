@@ -1,0 +1,44 @@
+{
+  "name": "paracare-backend",
+  "version": "1.0.0",
+  "description": "Backend API for ParaCare - Medical Practice Management",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "build:frontend": "npm --prefix ../frontend run build",
+    "start:lan": "npm run build:frontend && node src/server.js",
+    "start:cloud": "npm run prisma:deploy && npm start",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:deploy": "prisma migrate deploy",
+    "prisma:studio": "prisma studio",
+    "prisma:seed": "node prisma/seed.js",
+    "test": "node --test",
+    "backup:db": "node scripts/backup-database.js",
+    "restore:db": "node scripts/restore-database.js"
+  },
+  "keywords": [
+    "medical",
+    "saas",
+    "api"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@prisma/client": "^5.22.0",
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "express-rate-limit": "^8.1.0",
+    "express-validator": "^7.2.0",
+    "helmet": "^8.1.0",
+    "jsonwebtoken": "^9.0.2"
+  },
+  "devDependencies": {
+    "nodemon": "3.1.11",
+    "prisma": "^5.22.0"
+  }
+}

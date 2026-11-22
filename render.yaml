@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: paracare-demo
+    runtime: node
+    region: frankfurt
+    plan: free
+    healthCheckPath: /health
+    buildCommand: npm ci --include=dev --prefix backend && npm ci --include=dev --prefix frontend && npm --prefix backend run prisma:generate && npm --prefix frontend run build
+    startCommand: npm --prefix backend run start:cloud
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: TRUST_PROXY
+        value: "1"
+      - key: DEMO_ACCESS_PASSWORD
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: paracare-demo-db
+          property: connectionString
+
+databases:
+  - name: paracare-demo-db
+    region: frankfurt
+    plan: free
+    postgresMajorVersion: "18"
+    databaseName: paracare_demo
+    user: paracare_demo

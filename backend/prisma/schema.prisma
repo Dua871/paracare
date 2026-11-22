@@ -1,0 +1,79 @@
+// This is your Prisma schema file
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Modèle pour les professionnels paramédicaux
+model Professional {
+  id          String   @id @default(uuid())
+  fullName    String
+  email       String   @unique
+  passwordHash String
+  phone       String
+  specialty   String   // ex: "Kinésithérapeute", "Orthophoniste", etc.
+  timezone    String   @default("Europe/Paris")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  patients     Patient[]
+  appointments Appointment[]
+
+  @@map("professionals")
+}
+
+// Modèle pour les patients
+model Patient {
+  id             String    @id @default(uuid())
+  professionalId String
+  firstName      String
+  lastName       String
+  phone          String
+  email          String?
+  birthDate      DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  // Relations
+  professional Professional  @relation(fields: [professionalId], references: [id], onDelete: Cascade)
+  appointments Appointment[]
+
+  @@index([professionalId])
+  @@map("patients")
+}
+
+// Modèle pour les rendez-vous
+model Appointment {
+  id              String            @id @default(uuid())
+  professionalId  String
+  patientId       String
+  startAt         DateTime
+  durationMinutes Int               @default(30)
+  status          AppointmentStatus @default(SCHEDULED)
+  note            String?           // Note administrative facultative
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+
+  // Relations
+  professional Professional @relation(fields: [professionalId], references: [id], onDelete: Cascade)
+  patient      Patient      @relation(fields: [patientId], references: [id], onDelete: Cascade)
+
+  @@index([professionalId])
+  @@index([patientId])
+  @@index([startAt])
+  @@map("appointments")
+}
+
+// Enum pour les statuts de rendez-vous
+enum AppointmentStatus {
+  SCHEDULED  // Prévu
+  COMPLETED  // Terminé
+  CANCELLED  // Annulé
+  NO_SHOW    // Patient absent
+}
